@@ -16,6 +16,7 @@ A simple Weather App built using Python, Basic Flask, HTML, and the OpenWeather 
 * Python
 * Basic Flask
 * HTML
+* CSS
 * Requests
 * OpenWeather API
 
