@@ -1,6 +1,6 @@
 # Weather App
 
-A simple Weather App built using Python, Basic Flask, HTML, and the OpenWeather API. Users can enter a city name and view current weather information.
+A simple Weather App built using Python, Basic Flask, HTML,CSS and the OpenWeather API. Users can enter a city name and view current weather information.
 
 ## Features
 
@@ -54,13 +54,14 @@ WeatherApp/
 ├── app.py
 ├── templates/
 │   └── index.html
+├── static
+│   └── style.css
 └── README.md
 ```
 ## Future Improvements
 
 * Weather icons
 * 5-day forecast
-* Responsive CSS design
 * Dark mode
 * Search history
 
