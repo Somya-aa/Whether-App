@@ -56,7 +56,8 @@ WeatherApp/
 │   └── index.html
 ├── static
 │   └── style.css
-└── README.md
+├── README.md
+└── LICENSE
 ```
 ## Future Improvements
 
