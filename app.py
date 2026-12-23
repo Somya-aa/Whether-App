@@ -1,42 +1,58 @@
+import os
+
 from flask import Flask, render_template, request
 import requests
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 app = Flask(__name__)
 
-API_KEY = "YOUR_API_KEY"
+API_KEY = os.getenv("OPENWEATHER_API_KEY", "YOUR_API_KEY")
 
-@app.route("/", methods=["GET","POST"])
+
+@app.route("/", methods=["GET", "POST"])
 def home():
-    city = "" 
-    temp = ""
-    feels_like = ""
-    humidity = ""
-    wind_speed = ""
-    country = ""
+    weather = None
+    error = ""
+    city = ""
 
-    if request.method=="POST":
-        city = request.form["city"]
+    if request.method == "POST":
+        city = request.form.get("city", "").strip()
+        api_key = os.getenv("OPENWEATHER_API_KEY", API_KEY)
 
-        url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
+        if not city:
+            error = "Please enter a city name."
+        elif not api_key or api_key == "YOUR_API_KEY":
+            error = "OpenWeather API key is not configured. Set OPENWEATHER_API_KEY."
+        else:
+            try:
+                response = requests.get(
+                    "https://api.openweathermap.org/data/2.5/weather",
+                    params={"q": city, "appid": api_key, "units": "metric"},
+                    timeout=10,
+                )
+                data = response.json()
 
-        response = requests.get(url)
-        data = response.json()
+                if response.status_code == 200 and "main" in data:
+                    weather = {
+                        "city": data.get("name", city),
+                        "temp": data["main"]["temp"],
+                        "feels_like": data["main"]["feels_like"],
+                        "humidity": data["main"]["humidity"],
+                        "wind_speed": data.get("wind", {}).get("speed", "N/A"),
+                        "country": data.get("sys", {}).get("country", ""),
+                    }
+                else:
+                    error = data.get("message", "Could not fetch weather data.").capitalize()
+            except (requests.RequestException, ValueError):
+                error = "Network error while fetching weather data. Please try again."
 
-        temp = data["main"]["temp"]
-        humidity = data["main"]["humidity"]
-        feels_like = data["main"]["feels_like"]
-        wind_speed = data["wind"]["speed"]
-        country = data["sys"]["country"]
+    return render_template("index.html", weather=weather, error=error, city=city)
 
 
-    return render_template(
-        "index.html",
-        city=city,
-        temp=temp,
-        feels_like=feels_like,
-        humidity=humidity,
-        wind_speed=wind_speed,
-        country=country
-    )
-    
-app.run(debug=True)    
+if __name__ == "__main__":
+    app.run(debug=True)
