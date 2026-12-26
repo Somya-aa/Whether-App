@@ -6,61 +6,237 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f4f4;
+    background: #f4f7fb;
+    color: #1f2937;
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 50px;
+    justify-content: center;
+    padding: 40px 16px;
 }
 
-h1 {
-    color: #333;
+.app-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: 20px;
 }
 
-form {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 30px;
+h1 {
+    font-size: 26px;
+    color: #1f2937;
 }
 
-input {
-    padding: 10px;
-    width: 250px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
-
-button {
-    padding: 10px 20px;
-    background: #0078ff;
-    color: white;
-    border: none;
-    border-radius: 5px;
+.theme-button {
+    padding: 8px 12px;
+    background: white;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
     cursor: pointer;
 }
 
-button:hover {
+.theme-button:hover {
+    background: #f3f4f6;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #0078ff;
+}
+
+.search-form button {
+    padding: 11px 18px;
+    background: #0078ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-form button:hover {
     background: #005ecb;
 }
 
-h2 {
-    margin-bottom: 15px;
-    color: #222;
+.history-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
 }
 
-p {
-    background: white;
-    width: 300px;
-    padding: 10px;
-    margin: 5px 0;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+.history-label {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.history-chip {
+    padding: 5px 11px;
+    background: #e0edff;
+    color: #005ecb;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.history-chip:hover {
+    background: #cfe2ff;
 }
 
 .error {
     color: #b91c1c;
     background: #fee2e2;
     border: 1px solid #fecaca;
+    padding: 12px 14px;
+    border-radius: 10px;
     text-align: center;
+    margin-bottom: 16px;
+}
+
+.weather-card {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.weather-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.weather-header h2 {
+    font-size: 22px;
+    color: #111827;
+}
+
+.condition {
+    margin-top: 4px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.weather-icon {
+    width: 72px;
+    height: 72px;
+}
+
+.weather-temp {
+    font-size: 40px;
+    font-weight: bold;
+    color: #0078ff;
+    margin: 12px 0 18px;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.detail-item {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detail-item span {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.detail-item strong {
+    font-size: 15px;
+    color: #1f2937;
+}
+
+/* ---------- DARK MODE ---------- */
+
+body.dark-mode {
+    background: #111827;
+    color: #f9fafb;
+}
+
+body.dark-mode h1,
+body.dark-mode .weather-header h2,
+body.dark-mode .detail-item strong {
+    color: #f9fafb;
+}
+
+body.dark-mode .theme-button {
+    background: #1f2937;
+    color: #f9fafb;
+    border-color: #374151;
+}
+
+body.dark-mode .theme-button:hover {
+    background: #374151;
+}
+
+body.dark-mode .search-form input {
+    background: #1f2937;
+    color: #f9fafb;
+    border-color: #374151;
+}
+
+body.dark-mode .history-label,
+body.dark-mode .condition,
+body.dark-mode .detail-item span {
+    color: #9ca3af;
+}
+
+body.dark-mode .history-chip {
+    background: #1f2937;
+    color: #93c5fd;
+    border-color: #374151;
+}
+
+body.dark-mode .history-chip:hover {
+    background: #374151;
+}
+
+body.dark-mode .weather-card {
+    background: #1f2937;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .detail-item {
+    background: #111827;
+}
+
+body.dark-mode .weather-temp {
+    color: #60a5fa;
+}
+
+body.dark-mode .error {
+    background: #450a0a;
+    color: #fecaca;
+    border-color: #7f1d1d;
 }
